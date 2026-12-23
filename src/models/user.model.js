@@ -1,8 +1,8 @@
 import mongoose, { Schema } from "mongoose";
-import { unique } from "next/dist/build/utils";
+// import { unique } from "next/dist/build/utils";
 import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"
-import { JsonWebTokenError } from "jsonwebtoken";
+// import { JsonWebTokenError } from "jsonwebtoken";
 
 const userSchema = new Schema(
     {
@@ -42,7 +42,7 @@ const userSchema = new Schema(
         ],
         password : {
             type : String,
-            reqred : [true, "Password is required"]
+            required : [true, "Password is required"]
         },
         refreshToken : {
             type : String
@@ -55,9 +55,8 @@ const userSchema = new Schema(
 )
 
 userSchema.pre("save", async function (next){
-    if(!this.isModified("password")) return next();
+    if(!this.isModified("password")) return;
     this.password = await bcrypt.hash(this.password, 10)
-    next();
 })
 userSchema.methods.isPasswordCorrect = async function(password){
     return await bcrypt.compare(password, this.password);
